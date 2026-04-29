@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #000000;
+  --color-foreground: #ffffff;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  
+  --color-accent-pink: #ff007f;
+  --color-accent-blue: #0070f3;
+  --color-accent-purple: #7928ca;
+  --color-accent-green: #00dfd8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  @apply antialiased min-h-screen bg-black text-white selection:bg-accent-blue/30;
 }
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply bg-zinc-900/40 backdrop-blur-xl border border-zinc-800 rounded-2xl;
+}
+
+.glass-card {
+  @apply bg-zinc-900/60 backdrop-blur-md border border-zinc-800/50 rounded-xl transition-all duration-300;
+}
+
+.glow-pink { box-shadow: 0 0 20px -5px var(--color-accent-pink); }
+.glow-blue { box-shadow: 0 0 20px -5px var(--color-accent-blue); }
+.glow-purple { box-shadow: 0 0 20px -5px var(--color-accent-purple); }
+.glow-green { box-shadow: 0 0 20px -5px var(--color-accent-green); }
+
+.text-gradient-pink { @apply bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent; }
+.text-gradient-blue { @apply bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent; }
+.text-gradient-purple { @apply bg-gradient-to-r from-purple-500 to-violet-500 bg-clip-text text-transparent; }
+.text-gradient-green { @apply bg-gradient-to-r from-emerald-500 to-teal-500 bg-clip-text text-transparent; }
